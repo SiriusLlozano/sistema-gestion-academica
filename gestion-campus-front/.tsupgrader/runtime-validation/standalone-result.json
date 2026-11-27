@@ -1,0 +1,104 @@
+{
+  "planHash": "3adfcdfec9ff14d1217c536eddb7bd8074cf60c1a732201d3e6b1f7085fe3d8c",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-11-27T22:56:50.5473908Z",
+  "retryCount": 0,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 0,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "production-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E gestion-campus-front@0.0.0 build\r\n\u003E ng build\r\n\r\n\u001B[33m\u003E\u001B[39m Building...\r\n\u001B[32m\u221A\u001B[39m Building...\r\n\u001B[1mInitial chunk files\u001B[22m\u001B[2m | \u001B[22m\u001B[1mNames\u001B[22m                   \u001B[2m | \u001B[22m \u001B[1mRaw size\u001B[22m\u001B[2m | \u001B[22m\u001B[1mEstimated transfer size\u001B[22m\r\n\u001B[32mchunk-CJ3QDXRW.js\u001B[39m  \u001B[2m | \u001B[22m\u001B[2m-\u001B[22m                       \u001B[2m | \u001B[22m\u001B[36m162.86 kB\u001B[39m\u001B[2m | \u001B[22m               \u001B[36m47.55 kB\u001B[39m\r\n\u001B[32mchunk-B3UUEXZ6.js\u001B[39m  \u001B[2m | \u001B[22m\u001B[2m-\u001B[22m                       \u001B[2m | \u001B[22m \u001B[36m88.42 kB\u001B[39m\u001B[2m | \u001B[22m               \u001B[36m22.39 kB\u001B[39m\r\n\u001B[32mchunk-6KNRZISF.js\u001B[39m  \u001B[2m | \u001B[22m\u001B[2m-\u001B[22m                       \u001B[2m | \u001B[22m \u001B[36m17.09 kB\u001B[39m\u001B[2m | \u001B[22m                \u001B[36m5.56 kB\u001B[39m\r\n\u001B[32mstyles-66KWTUVT.css\u001B[39m\u001B[2m | \u001B[22m\u001B[2mstyles\u001B[22m                  \u001B[2m | \u001B[22m  \u001B[36m7.47 kB\u001B[39m\u001B[2m | \u001B[22m                \u001B[36m1.59 kB\u001B[39m\r\n\u001B[32mmain-CZMVORVB.js\u001B[39m   \u001B[2m | \u001B[22m\u001B[2mmain\u001B[22m                    \u001B[2m | \u001B[22m  \u001B[36m2.28 kB\u001B[39m\u001B[2m | \u001B[22m              \u001B[36m943 bytes\u001B[39m\r\n\u001B[32mchunk-H43DAATX.js\u001B[39m  \u001B[2m | \u001B[22m\u001B[2m-\u001B[22m                       \u001B[2m | \u001B[22m\u001B[36m839 bytes\u001B[39m\u001B[2m | \u001B[22m              \u001B[36m839 bytes\u001B[39m\r\n\r\n\u001B[1m \u001B[22m                  \u001B[2m | \u001B[22m\u001B[1mInitial total\u001B[22m           \u001B[2m | \u001B[22m\u001B[1m278.95 kB\u001B[22m\u001B[2m | \u001B[22m               \u001B[1m78.88 kB\u001B[22m\r\n\r\n\u001B[1mLazy chunk files\u001B[22m   \u001B[2m | \u001B[22m\u001B[1mNames\u001B[22m                   \u001B[2m | \u001B[22m \u001B[1mRaw size\u001B[22m\u001B[2m | \u001B[22m\u001B[1mEstimated transfer size\u001B[22m\r\n\u001B[32mchunk-JDIM36JR.js\u001B[39m  \u001B[2m | \u001B[22m\u001B[2m-\u001B[22m                       \u001B[2m | \u001B[22m \u001B[36m41.09 kB\u001B[39m\u001B[2m | \u001B[22m                \u001B[36m8.57 kB\u001B[39m\r\n\u001B[32mchunk-HTJQ6EKF.js\u001B[39m  \u001B[2m | \u001B[22m\u001B[2macademico-component\u001B[22m     \u001B[2m | \u001B[22m \u001B[36m29.84 kB\u001B[39m\u001B[2m | \u001B[22m                \u001B[36m5.96 kB\u001B[39m\r\n\u001B[32mchunk-6PRIWX6O.js\u001B[39m  \u001B[2m | \u001B[22m\u001B[2musuarios-component\u001B[22m      \u001B[2m | \u001B[22m \u001B[36m16.39 kB\u001B[39m\u001B[2m | \u001B[22m                \u001B[36m4.40 kB\u001B[39m\r\n\u001B[32mchunk-G6VVWLXO.js\u001B[39m  \u001B[2m | \u001B[22m\u001B[2mnotas-component\u001B[22m         \u001B[2m | \u001B[22m \u001B[36m16.04 kB\u001B[39m\u001B[2m | \u001B[22m                \u001B[36m4.83 kB\u001B[39m\r\n\u001B[32mchunk-X5NU65Y6.js\u001B[39m  \u001B[2m | \u001B[22m\u001B[2mlogin-component\u001B[22m         \u001B[2m | \u001B[22m \u001B[36m10.65 kB\u001B[39m\u001B[2m | \u001B[22m                \u001B[36m3.23 kB\u001B[39m\r\n\u001B[32mchunk-YJRQJQUK.js\u001B[39m  \u001B[2m | \u001B[22m\u001B[2mdashboard-component\u001B[22m     \u001B[2m | \u001B[22m  \u001B[36m9.21 kB\u001B[39m\u001B[2m | \u001B[22m                \u001B[36m2.73 kB\u001B[39m\r\n\u001B[32mchunk-3IIRVFT2.js\u001B[39m  \u001B[2m | \u001B[22m\u001B[2mmis-cursos-component\u001B[22m    \u001B[2m | \u001B[22m  \u001B[36m6.67 kB\u001B[39m\u001B[2m | \u001B[22m                \u001B[36m2.46 kB\u001B[39m\r\n\u001B[32mchunk-X6HS33PT.js\u001B[39m  \u001B[2m | \u001B[22m\u001B[2mdashboard-home-component\u001B[22m\u001B[2m | \u001B[22m  \u001B[36m2.36 kB\u001B[39m\u001B[2m | \u001B[22m                \u001B[36m1.03 kB\u001B[39m\r\n\u001B[32mchunk-XYICEJRX.js\u001B[39m  \u001B[2m | \u001B[22m\u001B[2m-\u001B[22m                       \u001B[2m | \u001B[22m\u001B[36m504 bytes\u001B[39m\u001B[2m | \u001B[22m              \u001B[36m504 bytes\u001B[39m\r\n\u001B[32mchunk-2T2HLQHK.js\u001B[39m  \u001B[2m | \u001B[22m\u001B[2m-\u001B[22m                       \u001B[2m | \u001B[22m\u001B[36m374 bytes\u001B[39m\u001B[2m | \u001B[22m              \u001B[36m374 bytes\u001B[39m\r\n\u001B[32mchunk-BHQVPS3Q.js\u001B[39m  \u001B[2m | \u001B[22m\u001B[2m-\u001B[22m                       \u001B[2m | \u001B[22m\u001B[36m372 bytes\u001B[39m\u001B[2m | \u001B[22m              \u001B[36m372 bytes\u001B[39m\r\n\u001B[32mchunk-XSWFCM5P.js\u001B[39m  \u001B[2m | \u001B[22m\u001B[2m-\u001B[22m                       \u001B[2m | \u001B[22m\u001B[36m372 bytes\u001B[39m\u001B[2m | \u001B[22m              \u001B[36m372 bytes\u001B[39m\r\n\r\nApplication bundle generation complete. [7.687 seconds] - 2026-11-27T22:56:39.771Z\r\n\r\n\u001B[1m\u001B[33m\u001B[33m\u25B2 \u001B[43;33m[\u001B[43;30mWARNING\u001B[43;33m]\u001B[0m \u001B[1msrc/app/pages/dashboard/dashboard.component.css exceeded maximum budget. Budget 4.00 kB was not met by 486 bytes with a total of 4.49 kB.\u001B[0m\r\n\r\n\r\n\u001B[33m\u25B2 \u001B[43;33m[\u001B[43;30mWARNING\u001B[43;33m]\u001B[0m \u001B[1msrc/app/pages/usuarios/admin-pages.css exceeded maximum budget. Budget 4.00 kB was not met by 1.35 kB with a total of 5.35 kB.\u001B[0m\r\n\r\n\r\n\u001B[33m\u25B2 \u001B[43;33m[\u001B[43;30mWARNING\u001B[43;33m]\u001B[0m \u001B[1msrc/app/pages/login/login.component.css exceeded maximum budget. Budget 4.00 kB was not met by 547 bytes with a total of 4.55 kB.\u001B[0m\r\n\r\n\u001B[39m\u001B[22m\r\nOutput location: C:\\Users\\Camila\\Desktop\\DI3\\gestion-campus-front\\dist\\gestion-campus-front\r\n\r\n",
+        "durationMs": 10647
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E gestion-campus-front@0.0.0 test\r\n\u003E ng test --watch=false\r\n\r\n\u001B[33m\u003E\u001B[39m Building...\r\n\u001B[32m\u221A\u001B[39m Building...\r\n\u001B[1mInitial chunk files\u001B[22m                    \u001B[2m | \u001B[22m\u001B[1mNames\u001B[22m                               \u001B[2m | \u001B[22m \u001B[1mRaw size\u001B[22m\r\n\u001B[32mspec-app-pages-notas-notas.component.js\u001B[39m\u001B[2m | \u001B[22m\u001B[2mspec-app-pages-notas-notas.component\u001B[22m\u001B[2m | \u001B[22m \u001B[36m48.64 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mstyles.css\u001B[39m                             \u001B[2m | \u001B[22m\u001B[2mstyles\u001B[22m                              \u001B[2m | \u001B[22m  \u001B[36m8.71 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mchunk-RSTWSNOR.js\u001B[39m                      \u001B[2m | \u001B[22m\u001B[2m-\u001B[22m                                   \u001B[2m | \u001B[22m  \u001B[36m4.75 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mspec-app-services-admin-services.js\u001B[39m    \u001B[2m | \u001B[22m\u001B[2mspec-app-services-admin-services\u001B[22m    \u001B[2m | \u001B[22m  \u001B[36m2.48 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mspec-app-services-auth.service.js\u001B[39m      \u001B[2m | \u001B[22m\u001B[2mspec-app-services-auth.service\u001B[22m      \u001B[2m | \u001B[22m  \u001B[36m1.97 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mchunk-VBGQFYIX.js\u001B[39m                      \u001B[2m | \u001B[22m\u001B[2m-\u001B[22m                                   \u001B[2m | \u001B[22m  \u001B[36m1.89 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mspec-app-app.js\u001B[39m                        \u001B[2m | \u001B[22m\u001B[2mspec-app-app\u001B[22m                        \u001B[2m | \u001B[22m  \u001B[36m1.58 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mspec-app-shared-estado-texto.pipe.js\u001B[39m   \u001B[2m | \u001B[22m\u001B[2mspec-app-shared-estado-texto.pipe\u001B[22m   \u001B[2m | \u001B[22m  \u001B[36m1.35 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32minit-testbed.js\u001B[39m                        \u001B[2m | \u001B[22m\u001B[2minit-testbed\u001B[22m                        \u001B[2m | \u001B[22m  \u001B[36m1.21 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mchunk-QXXR3DD4.js\u001B[39m                      \u001B[2m | \u001B[22m\u001B[2m-\u001B[22m                                   \u001B[2m | \u001B[22m  \u001B[36m1.04 kB\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mvitest-mock-patch.js\u001B[39m                   \u001B[2m | \u001B[22m\u001B[2mvitest-mock-patch\u001B[22m                   \u001B[2m | \u001B[22m\u001B[36m974 bytes\u001B[39m\u001B[2m | \u001B[22m\r\n\u001B[32mchunk-AJ567GHO.js\u001B[39m                      \u001B[2m | \u001B[22m\u001B[2m-\u001B[22m                                   \u001B[2m | \u001B[22m\u001B[36m143 bytes\u001B[39m\u001B[2m | \u001B[22m\r\n\r\n\u001B[1m \u001B[22m                                      \u001B[2m | \u001B[22m\u001B[1mInitial total\u001B[22m                       \u001B[2m | \u001B[22m \u001B[1m74.73 kB\u001B[22m\r\n\r\nApplication bundle generation complete. [2.945 seconds] - 2026-11-27T22:56:45.927Z\r\n\r\n\r\n\u001B[1m\u001B[30m\u001B[46m RUN \u001B[49m\u001B[39m\u001B[22m \u001B[36mv4.1.12 \u001B[39m\u001B[90mC:/Users/Camila/Desktop/DI3/gestion-campus-front\u001B[39m\r\n\r\n\r\n\u001B[2m Test Files \u001B[22m \u001B[1m\u001B[32m5 passed\u001B[39m\u001B[22m\u001B[90m (5)\u001B[39m\r\n\u001B[2m      Tests \u001B[22m \u001B[1m\u001B[32m7 passed\u001B[39m\u001B[22m\u001B[90m (7)\u001B[39m\r\n\u001B[2m   Start at \u001B[22m 17:56:46\r\n\u001B[2m   Duration \u001B[22m 3.82s\u001B[2m (transform 616ms, setup 2.55s, import 1.16s, tests 369ms, environment 9.06s)\u001B[22m\r\n\r\n",
+        "durationMs": 10570,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 7,
+          "testsPassed": 7,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "login-route-serves-spa",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!doctype html\u003E\r\n\u003Chtml lang=\u0022es\u0022\u003E\r\n\u003Chead\u003E\n  \u003Cscript type=\u0022module\u0022 src=\u0022/@vite/client\u0022\u003E\u003C/script\u003E\n\r\n  \u003Cmeta charset=\u0022utf-8\u0022\u003E\r\n  \u003Ctitle\u003EGesti\u00F3n Campus\u003C/title\u003E\r\n  \u003Cbase href=\u0022/\u0022\u003E\r\n  \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1\u0022\u003E\r\n  \u003Clink rel=\u0022preconnect\u0022 href=\u0022https://fonts.googleapis.com\u0022\u003E\r\n  \u003Clink rel=\u0022preconnect\u0022 href=\u0022https://fonts.gstatic.com\u0022 crossorigin=\u0022\u0022\u003E\r\n  \u003Clink href=\u0022https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700\u0026amp;family=JetBrains\u002BMono:wght@500;600\u0026amp;family=Plus\u002BJakarta\u002BSans:wght@600;700;800\u0026amp;display=swap\u0022 rel=\u0022stylesheet\u0022\u003E\r\n\u003Clink rel=\u0022stylesheet\u0022 href=\u0022styles.css\u0022\u003E\u003C/head\u003E\r\n\u003Cbody\u003E\r\n  \u003Capp-root\u003E\u003C/app-root\u003E\r\n\u003Cscript src=\u0022main.js\u0022 type=\u0022module\u0022\u003E\u003C/script\u003E\u003C/body\u003E\r\n\u003C/html\u003E\r\n",
+        "durationMs": 17
+      }
+    ],
+    "executions": [
+      {
+        "source": "production-build",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "C:\\Users\\Camila\\Desktop\\DI3\\gestion-campus-front",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "test",
+          "--",
+          "--watch=false"
+        ],
+        "cwd": "C:\\Users\\Camila\\Desktop\\DI3\\gestion-campus-front",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "login-route-serves-spa",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "start",
+          "--",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "4200"
+        ],
+        "cwd": "C:\\Users\\Camila\\Desktop\\DI3\\gestion-campus-front",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      }
+    ]
+  }
+}

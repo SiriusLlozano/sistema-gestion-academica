@@ -1,0 +1,133 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">ADMINISTRACIÓN</p>
+    <h1>Usuarios</h1>
+    <p class="subtitle">Administra las cuentas y sus permisos en el campus.</p>
+  </div>
+  <span class="count-badge">{{ usuarios().length }} registros</span>
+</section>
+
+@if (errorMessage()) {
+  <p class="alert error" role="alert">{{ errorMessage() }}</p>
+}
+@if (notice()) {
+  <p class="alert success" role="status">{{ notice() }}</p>
+}
+
+<section class="admin-card editor-card">
+  <div class="card-heading">
+    <div>
+      <h2>{{ editingId() ? 'Editar usuario' : 'Nuevo usuario' }}</h2>
+      <p>La contraseña se enviará al backend para almacenarse protegida.</p>
+    </div>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <div class="form-grid">
+      <label class="field">
+        <span>DNI</span>
+        <input formControlName="dni" inputmode="numeric" maxlength="8" placeholder="8 dígitos" />
+        @if (form.controls.dni.invalid && form.controls.dni.touched) {
+          <small class="field-error">Ingresa un DNI de 8 dígitos.</small>
+        }
+      </label>
+      <label class="field">
+        <span>Nombres</span>
+        <input formControlName="nombre" maxlength="100" />
+        @if (form.controls.nombre.invalid && form.controls.nombre.touched) {
+          <small class="field-error">El nombre es obligatorio (máximo 100 caracteres).</small>
+        }
+      </label>
+      <label class="field">
+        <span>Apellidos</span>
+        <input formControlName="apellido" maxlength="100" />
+        @if (form.controls.apellido.invalid && form.controls.apellido.touched) {
+          <small class="field-error">El apellido es obligatorio (máximo 100 caracteres).</small>
+        }
+      </label>
+      <label class="field">
+        <span>Correo</span>
+        <input formControlName="email" type="email" maxlength="150" />
+        @if (form.controls.email.invalid && form.controls.email.touched) {
+          <small class="field-error">Ingresa un correo válido.</small>
+        }
+      </label>
+      <label class="field">
+        <span>Contraseña {{ editingId() ? '(obligatoria para guardar cambios)' : '' }}</span>
+        <input formControlName="password" type="password" autocomplete="new-password" />
+        @if (form.controls.password.invalid && form.controls.password.touched) {
+          <small class="field-error">La contraseña requiere al menos 6 caracteres.</small>
+        }
+      </label>
+      <label class="field">
+        <span>Rol</span>
+        <select formControlName="idRol">
+          <option [ngValue]="0" disabled>Selecciona un rol</option>
+          @for (role of roles(); track role.idRol) {
+            <option [ngValue]="role.idRol">{{ role.nombreRol }}</option>
+          }
+        </select>
+        @if (form.controls.idRol.invalid && form.controls.idRol.touched) {
+          <small class="field-error">Selecciona el rol del usuario.</small>
+        }
+      </label>
+      <label class="field">
+        <span>Estado</span>
+        <select formControlName="estado">
+          <option [ngValue]="true">Activo</option>
+          <option [ngValue]="false">Inactivo</option>
+        </select>
+      </label>
+    </div>
+    <div class="form-actions">
+      <button class="button primary" type="submit" [disabled]="form.invalid || saving()">
+        {{ saving() ? 'Guardando...' : editingId() ? 'Guardar cambios' : 'Crear usuario' }}
+      </button>
+      @if (editingId()) {
+        <button class="button secondary" type="button" (click)="cancelEdit()">Cancelar</button>
+      }
+    </div>
+  </form>
+</section>
+
+<section class="admin-card">
+  <div class="card-heading list-heading">
+    <div>
+      <h2>Directorio de usuarios</h2>
+      <p>Busca por nombre, DNI, correo o rol.</p>
+    </div>
+    <input
+      class="search-input"
+      type="search"
+      placeholder="Buscar usuario..."
+      aria-label="Buscar usuarios"
+      (input)="onSearchInput($event)"
+    />
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Usuario</th><th>DNI</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr>
+      </thead>
+      <tbody>
+        @for (user of filteredUsuarios(); track user.idUsuario) {
+          <tr>
+            <td><strong>{{ user.nombre }} {{ user.apellido }}</strong></td>
+            <td class="mono-num">{{ user.dni }}</td>
+            <td>{{ user.email }}</td>
+            <td><span class="role-pill">{{ user.nombreRol }}</span></td>
+            <td><span class="status" [class.inactive]="!user.estado">{{ user.estado ? 'Activo' : 'Inactivo' }}</span></td>
+            <td class="actions">
+              <button class="text-button" type="button" (click)="edit(user)">Editar</button>
+              <button class="text-button danger-text" type="button" (click)="remove(user)">Eliminar</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td class="empty-cell" colspan="6">
+            @if (loading()) { Cargando usuarios... } @else { No hay usuarios para mostrar. }
+          </td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

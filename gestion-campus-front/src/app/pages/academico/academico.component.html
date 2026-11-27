@@ -1,0 +1,114 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">ADMINISTRACIÓN</p>
+    <h1>Gestión académica</h1>
+    <p class="subtitle">Organiza secciones, cursos, matrículas y asignaciones docentes.</p>
+  </div>
+  <span class="count-badge">
+    {{ activeTab() === 'secciones' ? secciones().length : activeTab() === 'cursos' ? cursos().length : activeTab() === 'matriculas' ? matriculas().length : asignaciones().length }}
+    registros
+  </span>
+</section>
+
+@if (errorMessage()) {
+  <p class="alert error" role="alert">{{ errorMessage() }}</p>
+}
+@if (notice()) {
+  <p class="alert success" role="status">{{ notice() }}</p>
+}
+
+<section class="admin-card editor-card">
+  <nav class="tabs" aria-label="Tipo de registro académico">
+    <button type="button" [class.selected]="activeTab() === 'secciones'" (click)="setTab('secciones')">Secciones</button>
+    <button type="button" [class.selected]="activeTab() === 'cursos'" (click)="setTab('cursos')">Cursos</button>
+    <button type="button" [class.selected]="activeTab() === 'matriculas'" (click)="setTab('matriculas')">Matrículas</button>
+    <button type="button" [class.selected]="activeTab() === 'asignaciones'" (click)="setTab('asignaciones')">Asignaciones</button>
+  </nav>
+
+  @if (activeTab() === 'secciones') {
+    <div class="card-heading"><div><h2>{{ editingId() ? 'Editar sección' : 'Nueva sección' }}</h2><p>Define el período y la capacidad del grupo.</p></div></div>
+    <form [formGroup]="seccionForm" (ngSubmit)="saveSeccion()" novalidate>
+      <div class="form-grid">
+        <label class="field"><span>Nombre de sección</span><input formControlName="nombreSeccion" maxlength="50" />
+          @if (seccionForm.controls.nombreSeccion.invalid && seccionForm.controls.nombreSeccion.touched) { <small class="field-error">El nombre es obligatorio (máximo 50 caracteres).</small> }
+        </label>
+        <label class="field"><span>Período académico</span><input formControlName="periodoAcademico" maxlength="20" placeholder="2026-I" /></label>
+        <label class="field"><span>Capacidad máxima</span><input type="number" min="1" formControlName="capacidadMaxima" />
+          @if (seccionForm.controls.capacidadMaxima.invalid && seccionForm.controls.capacidadMaxima.touched) { <small class="field-error">La capacidad debe ser al menos 1.</small> }
+        </label>
+        <label class="field"><span>Estado</span><select formControlName="estado"><option [ngValue]="true">Activo</option><option [ngValue]="false">Inactivo</option></select></label>
+      </div>
+      <div class="form-actions"><button class="button primary" type="submit" [disabled]="seccionForm.invalid || saving()">{{ saving() ? 'Guardando...' : editingId() ? 'Guardar cambios' : 'Crear sección' }}</button>@if (editingId()) { <button class="button secondary" type="button" (click)="cancelEdit()">Cancelar</button> }</div>
+    </form>
+  } @else if (activeTab() === 'cursos') {
+    <div class="card-heading"><div><h2>{{ editingId() ? 'Editar curso' : 'Nuevo curso' }}</h2><p>Asocia cada curso con una sección académica.</p></div></div>
+    <form [formGroup]="cursoForm" (ngSubmit)="saveCurso()" novalidate>
+      <div class="form-grid">
+        <label class="field"><span>Sección</span><select formControlName="idSeccion"><option [ngValue]="0" disabled>Selecciona sección</option>@for (item of secciones(); track item.idSeccion) { <option [ngValue]="item.idSeccion">{{ item.nombreSeccion }}</option> }</select>
+          @if (cursoForm.controls.idSeccion.invalid && cursoForm.controls.idSeccion.touched) { <small class="field-error">Selecciona una sección.</small> }
+        </label>
+        <label class="field"><span>Nombre del curso</span><input formControlName="nombre" maxlength="150" />
+          @if (cursoForm.controls.nombre.invalid && cursoForm.controls.nombre.touched) { <small class="field-error">El nombre es obligatorio (máximo 150 caracteres).</small> }
+        </label>
+        <label class="field"><span>Descripción</span><input formControlName="descripcion" /></label>
+        <label class="field"><span>Estado</span><select formControlName="estado"><option [ngValue]="true">Activo</option><option [ngValue]="false">Inactivo</option></select></label>
+      </div>
+      <div class="form-actions"><button class="button primary" type="submit" [disabled]="cursoForm.invalid || saving()">{{ saving() ? 'Guardando...' : editingId() ? 'Guardar cambios' : 'Crear curso' }}</button>@if (editingId()) { <button class="button secondary" type="button" (click)="cancelEdit()">Cancelar</button> }</div>
+    </form>
+  } @else if (activeTab() === 'matriculas') {
+    <div class="card-heading"><div><h2>{{ editingId() ? 'Editar matrícula' : 'Nueva matrícula' }}</h2><p>Registra al alumno en una sección existente.</p></div></div>
+    <form [formGroup]="matriculaForm" (ngSubmit)="saveMatricula()" novalidate>
+      <div class="form-grid">
+        <label class="field"><span>Alumno</span><select formControlName="idAlumno"><option [ngValue]="0" disabled>Selecciona alumno</option>@for (item of alumnos(); track item.idAlumno) { <option [ngValue]="item.idAlumno">{{ item.nombre }} {{ item.apellido }} · {{ item.idAlumno }}</option> }</select>
+          @if (matriculaForm.controls.idAlumno.invalid && matriculaForm.controls.idAlumno.touched) { <small class="field-error">Selecciona un alumno.</small> }
+        </label>
+        <label class="field"><span>Sección</span><select formControlName="idSeccion"><option [ngValue]="0" disabled>Selecciona sección</option>@for (item of secciones(); track item.idSeccion) { <option [ngValue]="item.idSeccion">{{ item.nombreSeccion }}</option> }</select>
+          @if (matriculaForm.controls.idSeccion.invalid && matriculaForm.controls.idSeccion.touched) { <small class="field-error">Selecciona una sección.</small> }
+        </label>
+        <label class="field"><span>Fecha de matrícula</span><input type="date" formControlName="fechaMatricula" /></label>
+        <label class="field"><span>Estado</span><select formControlName="estado"><option [ngValue]="true">Activa</option><option [ngValue]="false">Inactiva</option></select></label>
+      </div>
+      <div class="form-actions"><button class="button primary" type="submit" [disabled]="matriculaForm.invalid || saving()">{{ saving() ? 'Guardando...' : editingId() ? 'Guardar cambios' : 'Crear matrícula' }}</button>@if (editingId()) { <button class="button secondary" type="button" (click)="cancelEdit()">Cancelar</button> }</div>
+    </form>
+  } @else {
+    <div class="card-heading"><div><h2>{{ editingId() ? 'Editar asignación' : 'Nueva asignación docente' }}</h2><p>Vincula a un docente con un curso.</p></div></div>
+    <form [formGroup]="asignacionForm" (ngSubmit)="saveAsignacion()" novalidate>
+      <div class="form-grid">
+        <label class="field"><span>Docente</span><select formControlName="idDocente"><option [ngValue]="0" disabled>Selecciona docente</option>@for (item of docentes(); track item.idDocente) { <option [ngValue]="item.idDocente">{{ item.nombre }} {{ item.apellido }}</option> }</select>
+          @if (asignacionForm.controls.idDocente.invalid && asignacionForm.controls.idDocente.touched) { <small class="field-error">Selecciona un docente.</small> }
+        </label>
+        <label class="field"><span>Curso</span><select formControlName="idCurso"><option [ngValue]="0" disabled>Selecciona curso</option>@for (item of cursos(); track item.idCurso) { <option [ngValue]="item.idCurso">{{ item.nombre }} · {{ item.nombreSeccion }}</option> }</select>
+          @if (asignacionForm.controls.idCurso.invalid && asignacionForm.controls.idCurso.touched) { <small class="field-error">Selecciona un curso.</small> }
+        </label>
+        <label class="field"><span>Estado</span><select formControlName="estado"><option [ngValue]="true">Activa</option><option [ngValue]="false">Inactiva</option></select></label>
+      </div>
+      <div class="form-actions"><button class="button primary" type="submit" [disabled]="asignacionForm.invalid || saving()">{{ saving() ? 'Guardando...' : editingId() ? 'Guardar cambios' : 'Crear asignación' }}</button>@if (editingId()) { <button class="button secondary" type="button" (click)="cancelEdit()">Cancelar</button> }</div>
+    </form>
+  }
+</section>
+
+<section class="admin-card listing-card">
+  <div class="card-heading list-heading">
+    <div><h2>{{ activeTab() === 'secciones' ? 'Secciones' : activeTab() === 'cursos' ? 'Cursos' : activeTab() === 'matriculas' ? 'Matrículas' : 'Asignaciones docentes' }}</h2><p>Filtra, edita o elimina los registros.</p></div>
+    <input class="search-input" type="search" placeholder="Buscar..." aria-label="Buscar registros" (input)="onSearchInput($event)" />
+  </div>
+  <div class="table-wrap">
+    @if (activeTab() === 'secciones') {
+      <table><thead><tr><th>Sección</th><th>Período</th><th>Capacidad</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>
+        @for (item of filteredSecciones(); track item.idSeccion) { <tr><td><strong>{{ item.nombreSeccion }}</strong></td><td>{{ item.periodoAcademico || '—' }}</td><td class="mono-num">{{ item.capacidadMaxima }}</td><td><span class="status" [class.inactive]="!item.estado">{{ item.estado ? 'Activo' : 'Inactivo' }}</span></td><td class="actions"><button class="text-button" type="button" (click)="editSeccion(item)">Editar</button><button class="text-button danger-text" type="button" (click)="remove(item.idSeccion, item.nombreSeccion)">Eliminar</button></td></tr> } @empty { <tr><td colspan="5" class="empty-cell">{{ loading() ? 'Cargando...' : 'No hay secciones para mostrar.' }}</td></tr> }
+      </tbody></table>
+    } @else if (activeTab() === 'cursos') {
+      <table><thead><tr><th>Curso</th><th>Sección</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>
+        @for (item of filteredCursos(); track item.idCurso) { <tr><td><strong>{{ item.nombre }}</strong></td><td>{{ item.nombreSeccion }}</td><td><span class="status" [class.inactive]="!item.estado">{{ item.estado ? 'Activo' : 'Inactivo' }}</span></td><td class="actions"><button class="text-button" type="button" (click)="editCurso(item)">Editar</button><button class="text-button danger-text" type="button" (click)="remove(item.idCurso, item.nombre)">Eliminar</button></td></tr> } @empty { <tr><td colspan="4" class="empty-cell">{{ loading() ? 'Cargando...' : 'No hay cursos para mostrar.' }}</td></tr> }
+      </tbody></table>
+    } @else if (activeTab() === 'matriculas') {
+      <table><thead><tr><th>Alumno</th><th>Sección</th><th>Fecha</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>
+        @for (item of filteredMatriculas(); track item.idMatricula) { <tr><td><strong>{{ item.alumnoNombre }}</strong></td><td>{{ item.nombreSeccion }}</td><td>{{ item.fechaMatricula || '—' }}</td><td><span class="status" [class.inactive]="!item.estado">{{ item.estado ? 'Activa' : 'Inactiva' }}</span></td><td class="actions"><button class="text-button" type="button" (click)="editMatricula(item)">Editar</button><button class="text-button danger-text" type="button" (click)="remove(item.idMatricula, 'la matrícula de ' + item.alumnoNombre)">Eliminar</button></td></tr> } @empty { <tr><td colspan="5" class="empty-cell">{{ loading() ? 'Cargando...' : 'No hay matrículas para mostrar.' }}</td></tr> }
+      </tbody></table>
+    } @else {
+      <table><thead><tr><th>Docente</th><th>Curso</th><th>Fecha</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>
+        @for (item of filteredAsignaciones(); track item.idAsignacion) { <tr><td><strong>{{ docenteName(item.idDocente) }}</strong></td><td>{{ item.nombreCurso }}</td><td>{{ item.fechaAsignacion }}</td><td><span class="status" [class.inactive]="!item.estado">{{ item.estado ? 'Activa' : 'Inactiva' }}</span></td><td class="actions"><button class="text-button" type="button" (click)="editAsignacion(item)">Editar</button><button class="text-button danger-text" type="button" (click)="remove(item.idAsignacion, 'la asignación de ' + item.nombreCurso)">Eliminar</button></td></tr> } @empty { <tr><td colspan="5" class="empty-cell">{{ loading() ? 'Cargando...' : 'No hay asignaciones para mostrar.' }}</td></tr> }
+      </tbody></table>
+    }
+  </div>
+</section>

@@ -1,0 +1,412 @@
+:root {
+  color-scheme: light;
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --sidebar-bg: #0f172a;
+  --sidebar-text: #f8fafc;
+  --sidebar-muted: #94a3b8;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --primary-soft: #eff6ff;
+  --text-main: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --success-bg: #ecfdf5;
+  --success-text: #065f46;
+  --success-border: #a7f3d0;
+  --danger-bg: #fef2f2;
+  --danger-text: #991b1b;
+  --danger-border: #fecaca;
+  --warning-bg: #fffbeb;
+  --warning-text: #92400e;
+  --warning-border: #fde68a;
+  --surface-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  font-family: 'Inter', sans-serif;
+  color: var(--text-main);
+  background: var(--bg-canvas);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--bg-canvas);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.025em;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(29, 78, 216, 0.2);
+  outline-offset: 2px;
+}
+
+.card-panel {
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--bg-surface);
+  box-shadow: var(--surface-shadow);
+}
+
+.form-group {
+  display: grid;
+  gap: 6px;
+}
+
+.form-label {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.form-control {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 11px;
+  border: 1px solid var(--border-color);
+  border-radius: 7px;
+  background: var(--bg-surface);
+  color: var(--text-main);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.form-control:focus {
+  border-color: var(--primary);
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+}
+
+.form-control.ng-invalid.ng-touched {
+  border-color: #fca5a5;
+}
+
+.error-msg {
+  margin: 0;
+  color: var(--danger-text);
+  font-size: 12px;
+}
+
+.btn-primary,
+.btn-ghost,
+.btn-danger-soft {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.btn-ghost {
+  border-color: var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+}
+
+.btn-ghost:hover {
+  background: var(--bg-subtle);
+}
+
+.btn-danger-soft {
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.btn-danger-soft:hover {
+  background: #fee2e2;
+}
+
+.btn-primary:disabled,
+.btn-ghost:disabled,
+.btn-danger-soft:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.table-wrapper {
+  overflow: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  background: var(--bg-surface);
+  box-shadow: var(--surface-shadow);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.badge {
+  display: inline-flex;
+  min-height: 22px;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mono-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.92em;
+}
+
+app-mis-cursos .course-section,
+app-mis-cursos .course-icon,
+app-mis-cursos .count-badge,
+app-notas .count-badge,
+app-notas .limit-badge {
+  border-radius: 999px !important;
+}
+
+app-mis-cursos .course-section {
+  width: fit-content;
+  padding: 4px 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle) !important;
+  color: var(--text-secondary) !important;
+}
+
+app-mis-cursos .course-card {
+  border-color: var(--border-color) !important;
+  border-radius: 10px !important;
+  background: var(--bg-surface) !important;
+  box-shadow: var(--surface-shadow) !important;
+}
+
+app-mis-cursos .course-card:hover {
+  transform: none !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+}
+
+app-mis-cursos .course-icon {
+  width: 34px !important;
+  height: 34px !important;
+  border: 1px solid #bfdbfe;
+  background: var(--primary-soft) !important;
+  color: var(--primary) !important;
+}
+
+app-mis-cursos .course-detail h2,
+app-notas .section-title h2 {
+  color: var(--text-main) !important;
+}
+
+app-mis-cursos .course-detail p,
+app-notas .section-title p {
+  color: var(--text-secondary) !important;
+}
+
+app-mis-cursos .page-heading,
+app-notas .page-heading {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 17px;
+}
+
+app-mis-cursos .eyebrow,
+app-notas .eyebrow {
+  color: var(--text-muted) !important;
+}
+
+app-mis-cursos .count-badge,
+app-notas .count-badge {
+  border: 1px solid #bfdbfe;
+  background: var(--primary-soft) !important;
+  color: #1e40af !important;
+}
+
+app-mis-cursos .alert.error,
+app-notas .alert.error {
+  border: 1px solid var(--danger-border);
+  background: var(--danger-bg) !important;
+  color: var(--danger-text) !important;
+}
+
+app-notas .alert.success {
+  border: 1px solid var(--success-border);
+  background: var(--success-bg) !important;
+  color: var(--success-text) !important;
+}
+
+app-mis-cursos .course-toolbar input,
+app-notas .student-picker select,
+app-notas .field input {
+  border-color: var(--border-color) !important;
+  border-radius: 7px !important;
+  background: var(--bg-surface) !important;
+  color: var(--text-main) !important;
+}
+
+app-mis-cursos .open-course,
+app-notas .text-button {
+  color: var(--primary) !important;
+}
+
+app-notas .average-card {
+  border-color: #bfdbfe !important;
+  border-radius: 10px !important;
+  background: var(--primary-soft) !important;
+}
+
+app-notas .average-card strong {
+  color: var(--primary) !important;
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+app-notas .panel {
+  border-color: var(--border-color) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--surface-shadow);
+}
+
+app-notas .section-title {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 13px;
+}
+
+app-notas .student-picker label,
+app-notas .field {
+  color: var(--text-secondary) !important;
+}
+
+app-notas .limit-badge {
+  border: 1px solid var(--warning-border);
+  background: var(--warning-bg) !important;
+  color: var(--warning-text) !important;
+}
+
+app-notas .limit-message {
+  color: var(--warning-text) !important;
+}
+
+app-notas .table-wrap {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+app-notas table {
+  background: var(--bg-surface);
+}
+
+app-notas thead {
+  background: var(--bg-subtle);
+}
+
+app-notas th {
+  border-color: var(--border-color) !important;
+  background: var(--bg-subtle);
+  color: var(--text-muted) !important;
+}
+
+app-notas td {
+  border-color: #edf1f5 !important;
+  color: var(--text-secondary) !important;
+}
+
+app-notas td:nth-child(2),
+app-notas td:nth-child(3),
+app-notas th:nth-child(2),
+app-notas th:nth-child(3) {
+  text-align: right;
+}
+
+app-notas .empty-cell {
+  color: var(--text-muted) !important;
+}
+
+app-notas .grade {
+  display: inline-flex;
+  min-width: 42px;
+  justify-content: center;
+  padding: 4px 7px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+app-dashboard-home .welcome-card {
+  border: 1px solid var(--border-color);
+  border-radius: 10px !important;
+  background: var(--bg-surface) !important;
+  color: var(--text-main) !important;
+  box-shadow: var(--surface-shadow);
+}
+
+app-dashboard-home .welcome-card .eyebrow {
+  color: var(--primary) !important;
+}
+
+app-dashboard-home .welcome-card > p:last-child {
+  color: var(--text-secondary) !important;
+}
+
+app-dashboard-home .summary-card {
+  border-color: var(--border-color) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--surface-shadow);
+}
+
+app-dashboard-home .summary-icon {
+  border: 1px solid #bfdbfe;
+  border-radius: 8px !important;
+  background: var(--primary-soft) !important;
+  color: var(--primary) !important;
+  font-family: 'JetBrains Mono', monospace;
+}
