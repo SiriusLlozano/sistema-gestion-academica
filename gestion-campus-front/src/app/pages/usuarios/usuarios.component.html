@@ -116,7 +116,7 @@
             <td class="mono-num">{{ user.dni }}</td>
             <td>{{ user.email }}</td>
             <td><span class="role-pill">{{ user.nombreRol }}</span></td>
-            <td><span class="status" [class.inactive]="!user.estado">{{ user.estado ? 'Activo' : 'Inactivo' }}</span></td>
+            <td><span class="status" [class.inactive]="!user.estado">{{ user.estado | estadoTexto }}</span></td>
             <td class="actions">
               <button class="text-button" type="button" (click)="edit(user)">Editar</button>
               <button class="text-button danger-text" type="button" (click)="remove(user)">Eliminar</button>
