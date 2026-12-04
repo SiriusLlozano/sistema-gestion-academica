@@ -5,11 +5,12 @@ import { forkJoin } from 'rxjs';
 import { Rol, Usuario } from '../../models/academic.models';
 import { RolService } from '../../services/rol.service';
 import { UsuarioService } from '../../services/usuario.service';
+import { EstadoTextoPipe } from '../../shared/estado-texto.pipe';
 
 @Component({
   selector: 'app-usuarios',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, EstadoTextoPipe],
   templateUrl: './usuarios.component.html',
   styleUrl: './admin-pages.css'
 })
