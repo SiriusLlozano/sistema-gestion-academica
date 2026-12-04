@@ -1,7 +1,7 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Alumno, NotaCurso } from '../../models/academic.models';
 import { NotaColorDirective } from '../../shared/nota-color.directive';
@@ -34,13 +34,40 @@ import { NotaService } from '../../services/nota.service';
 
     @if (isTeacher) {
       <section class="panel student-picker">
-        <label for="student">Alumno</label>
-        <select id="student" [value]="selectedAlumnoId() ?? ''" (change)="selectStudent($event)">
-          <option value="" disabled>Selecciona un alumno de este curso</option>
-          @for (student of students(); track student.idAlumno) {
-            <option [value]="student.idAlumno">{{ student.nombre }} {{ student.apellido }} · {{ student.idAlumno }}</option>
+        <div class="student-autocomplete" (focusout)="closeStudentOptions($event)">
+          <label for="student-search">Alumno</label>
+          <input
+            id="student-search"
+            type="search"
+            autocomplete="off"
+            placeholder="Buscar alumno de este curso..."
+            [value]="studentQuery()"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-controls="student-options"
+            [attr.aria-expanded]="studentOptionsOpen() && studentQuery().trim().length > 0"
+            (focus)="studentOptionsOpen.set(true)"
+            (input)="onStudentSearchInput($event)"
+          />
+          @if (studentOptionsOpen() && studentQuery().trim()) {
+            <div id="student-options" class="student-suggestions" role="listbox">
+              @for (student of filteredStudents(); track student.idAlumno) {
+                <button
+                  type="button"
+                  class="student-suggestion"
+                  role="option"
+                  [attr.aria-selected]="selectedAlumnoId() === student.idAlumno"
+                  (mousedown)="$event.preventDefault()"
+                  (click)="selectStudent(student)"
+                >
+                  {{ student.nombre }} {{ student.apellido }} · {{ student.idAlumno }}
+                </button>
+              } @empty {
+                <p class="student-no-results">No se encontraron alumnos en este curso.</p>
+              }
+            </div>
           }
-        </select>
+        </div>
       </section>
     }
 
@@ -49,9 +76,28 @@ import { NotaService } from '../../services/nota.service';
         <div class="section-title">
           <div>
             <h2>{{ editingId() ? 'Editar evaluación' : 'Registrar evaluación' }}</h2>
-            <p>Máximo 3 evaluaciones por alumno y curso.</p>
+            <p>Máximo 3 evaluaciones; sus ponderaciones deben sumar 100%.</p>
           </div>
-          <span class="limit-badge">{{ notes().length }}/3 evaluaciones</span>
+        </div>
+
+        <div class="weight-summary" aria-live="polite">
+          <div>
+            <span>Evaluaciones</span>
+            <strong>{{ notes().length }}/3</strong>
+            <small>
+              @if (remainingEvaluations() === 1) {
+                Queda 1 evaluación
+              } @else {
+                Quedan {{ remainingEvaluations() }} evaluaciones
+              }
+            </small>
+          </div>
+          <div>
+            <span>Ponderación asignada</span>
+            <strong>{{ assignedWeight() }}%</strong>
+            <small>{{ remainingWeight() }}% pendiente</small>
+          </div>
+          <progress max="100" [value]="assignedWeight()" aria-label="Porcentaje de ponderación asignado"></progress>
         </div>
 
         <form [formGroup]="form" (ngSubmit)="save()" novalidate>
@@ -71,11 +117,12 @@ import { NotaService } from '../../services/nota.service';
               }
             </label>
             <label class="field">
-              <span>Ponderación</span>
-              <input type="number" formControlName="ponderacion" min="0" max="999.99" step="0.01" />
+              <span>Ponderación (%)</span>
+              <input type="number" formControlName="ponderacion" min="0" max="100" step="1" />
               @if (form.controls.ponderacion.invalid && form.controls.ponderacion.touched) {
-                <small class="field-error">La ponderación debe estar entre 0 y 999.99.</small>
+                <small class="field-error">Ingresa un porcentaje entero entre 0 y 100.</small>
               }
+              <small class="field-hint">{{ availableWeightForForm() }}% disponible para esta evaluación.</small>
             </label>
           </div>
           <div class="form-actions">
@@ -102,7 +149,7 @@ import { NotaService } from '../../services/nota.service';
               <tr>
                 <td><strong>{{ note.nombreEvaluacion }}</strong></td>
                 <td><span class="grade" [appNotaColor]="note.calificacion">{{ note.calificacion | number:'1.0-2' }}</span></td>
-                <td>{{ note.ponderacion | number:'1.0-2' }}</td>
+                <td>{{ note.ponderacion * 100 | number:'1.0-0' }}%</td>
                 <td>{{ note.fechaRegistro | date:'mediumDate' }}</td>
                 @if (isTeacher) {
                   <td class="actions">
@@ -137,11 +184,23 @@ import { NotaService } from '../../services/nota.service';
     .panel { margin-bottom: 17px; padding: 21px; border: 1px solid #e3eaf1; border-radius: 12px; background: #fff; }
     .student-picker { display: flex; align-items: center; gap: 14px; }
     .student-picker label { color: #364c63; font-size: .82rem; font-weight: 700; }
-    .student-picker select { width: min(100%, 420px); min-height: 41px; padding: 0 10px; border: 1px solid #d6e0e9; border-radius: 7px; background: #fff; color: #20364e; font: inherit; }
+    .student-autocomplete { position: relative; display: grid; flex: 1; gap: 6px; width: min(100%, 420px); }
+    .student-autocomplete input { width: 100%; min-height: 41px; padding: 0 10px; border: 1px solid #d6e0e9; border-radius: 7px; background: #fff; color: #20364e; font: inherit; }
+    .student-autocomplete input:focus { border-color: #24679a; outline: 0; box-shadow: 0 0 0 3px rgba(36, 103, 154, .12); }
+    .student-suggestions { position: absolute; z-index: 20; top: calc(100% + 3px); right: 0; left: 0; max-height: 220px; overflow-y: auto; border: 1px solid #d6e0e9; border-radius: 7px; background: #fff; box-shadow: 0 8px 20px rgba(27, 47, 74, .12); }
+    .student-suggestion { display: block; width: 100%; padding: 10px; border: 0; background: transparent; color: #20364e; cursor: pointer; font: inherit; text-align: left; }
+    .student-suggestion:hover, .student-suggestion:focus { outline: 0; background: #f0f7fc; }
+    .student-no-results { margin: 0; padding: 10px; color: #718195; font-size: .8rem; }
     .section-title { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 16px; }
     .section-title h2 { margin: 0 0 4px; color: #20364e; font-size: 1rem; }
     .section-title p { margin: 0; color: #8391a0; font-size: .78rem; }
-    .limit-badge, .count-badge { padding: 6px 10px; border-radius: 20px; background: #eaf3fa; color: #285d84; font-size: .73rem; font-weight: 700; white-space: nowrap; }
+    .count-badge { padding: 6px 10px; border-radius: 20px; background: #eaf3fa; color: #285d84; font-size: .73rem; font-weight: 700; white-space: nowrap; }
+    .weight-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; margin: 0 0 18px; padding: 13px 15px; border: 1px solid #d8e8f4; border-radius: 9px; background: #f7fbfe; }
+    .weight-summary div { display: grid; gap: 3px; }
+    .weight-summary span { color: #54718b; font-size: .7rem; font-weight: 700; }
+    .weight-summary strong { color: #1b5685; font-size: 1.15rem; }
+    .weight-summary small, .field-hint { color: #7890a5; font-size: .7rem; }
+    .weight-summary progress { grid-column: 1 / -1; width: 100%; height: 8px; accent-color: #24679a; }
     .form-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px; }
     .field { display: grid; align-content: start; gap: 6px; color: #364c63; font-size: .8rem; font-weight: 700; }
     .field input { width: 100%; min-height: 41px; padding: 0 10px; border: 1px solid #d6e0e9; border-radius: 7px; color: #20364e; font: inherit; }
@@ -178,6 +237,8 @@ export class NotasComponent {
   readonly idCurso = Number(this.route.snapshot.paramMap.get('idCurso'));
   readonly isTeacher = this.user?.rol === 'DOCENTE';
   readonly students = signal<Alumno[]>([]);
+  readonly studentQuery = signal('');
+  readonly studentOptionsOpen = signal(false);
   readonly selectedAlumnoId = signal<number | null>(null);
   readonly notes = signal<NotaCurso[]>([]);
   readonly loading = signal(false);
@@ -189,6 +250,25 @@ export class NotasComponent {
     const student = this.students().find((item) => item.idAlumno === this.selectedAlumnoId());
     return student ? `${student.nombre} ${student.apellido}` : '';
   });
+  readonly assignedWeight = computed(() =>
+    Math.round(this.notes().reduce((sum, note) => sum + note.ponderacion, 0) * 100)
+  );
+  readonly remainingWeight = computed(() => Math.max(0, 100 - this.assignedWeight()));
+  readonly remainingEvaluations = computed(() => Math.max(0, 3 - this.notes().length));
+  readonly filteredStudents = computed(() => {
+    const query = this.studentQuery().trim().toLocaleLowerCase();
+    if (!query) {
+      return [];
+    }
+
+    return this.students()
+      .filter((student) =>
+        `${student.nombre} ${student.apellido} ${student.idAlumno} ${student.idUsuario}`
+          .toLocaleLowerCase()
+          .includes(query)
+      )
+      .slice(0, 8);
+  });
   readonly weightedAverage = computed(() =>
     this.notes().reduce((sum, note) => sum + note.calificacion * note.ponderacion, 0)
   );
@@ -196,7 +276,18 @@ export class NotasComponent {
   readonly form = this.formBuilder.nonNullable.group({
     nombreEvaluacion: ['', [Validators.required, Validators.maxLength(100)]],
     calificacion: [0, [Validators.required, Validators.min(0), Validators.max(999.99)]],
-    ponderacion: [0, [Validators.required, Validators.min(0), Validators.max(999.99)]]
+    ponderacion: [
+      0,
+      [
+        Validators.required,
+        Validators.min(0),
+        Validators.max(100),
+        (control: AbstractControl) =>
+          typeof control.value === 'number' && Number.isInteger(control.value)
+            ? null
+            : { wholePercentage: true }
+      ]
+    ]
   });
 
   constructor() {
@@ -218,14 +309,28 @@ export class NotasComponent {
     }
   }
 
-  selectStudent(event: Event): void {
-    const value = Number((event.target as HTMLSelectElement).value);
-    const selectedId = Number.isInteger(value) && value > 0 ? value : null;
-    this.selectedAlumnoId.set(selectedId);
+  onStudentSearchInput(event: Event): void {
+    this.studentQuery.set((event.target as HTMLInputElement).value);
+    this.studentOptionsOpen.set(true);
+    this.selectedAlumnoId.set(null);
     this.notes.set([]);
     this.cancelEdit();
-    if (selectedId !== null) {
-      this.loadNotes(selectedId);
+  }
+
+  selectStudent(student: Alumno): void {
+    this.selectedAlumnoId.set(student.idAlumno);
+    this.studentQuery.set(`${student.nombre} ${student.apellido}`);
+    this.studentOptionsOpen.set(false);
+    this.notes.set([]);
+    this.cancelEdit();
+    this.loadNotes(student.idAlumno);
+  }
+
+  closeStudentOptions(event: FocusEvent): void {
+    const container = event.currentTarget as HTMLElement;
+    const nextTarget = event.relatedTarget;
+    if (!(nextTarget instanceof Node) || !container.contains(nextTarget)) {
+      this.studentOptionsOpen.set(false);
     }
   }
 
@@ -234,7 +339,7 @@ export class NotasComponent {
     this.form.reset({
       nombreEvaluacion: note.nombreEvaluacion,
       calificacion: note.calificacion,
-      ponderacion: note.ponderacion
+      ponderacion: Math.round(note.ponderacion * 100)
     });
   }
 
@@ -261,7 +366,27 @@ export class NotasComponent {
       return;
     }
 
-    const payload = { ...this.form.getRawValue(), idCurso: this.idCurso, idAlumno };
+    const values = this.form.getRawValue();
+    const editingNote = this.notes().find((note) => note.idNota === this.editingId());
+    const previouslyAssigned = this.assignedWeight()
+      - Math.round((editingNote?.ponderacion ?? 0) * 100);
+    const projectedWeight = previouslyAssigned + values.ponderacion;
+    const projectedCount = this.notes().length + (this.editingId() ? 0 : 1);
+    if (projectedWeight > 100) {
+      this.errorMessage.set('La suma de las ponderaciones no puede superar el 100%.');
+      return;
+    }
+    if (projectedCount === 3 && projectedWeight !== 100) {
+      this.errorMessage.set('Al completar las 3 evaluaciones, las ponderaciones deben sumar 100%.');
+      return;
+    }
+
+    const payload = {
+      ...values,
+      ponderacion: values.ponderacion / 100,
+      idCurso: this.idCurso,
+      idAlumno
+    };
     const id = this.editingId();
     this.saving.set(true);
     const request = id
@@ -279,6 +404,14 @@ export class NotasComponent {
       },
       complete: () => this.saving.set(false)
     });
+  }
+
+  availableWeightForForm(): number {
+    const editingNote = this.notes().find((note) => note.idNota === this.editingId());
+    return Math.max(
+      0,
+      100 - this.assignedWeight() + Math.round((editingNote?.ponderacion ?? 0) * 100)
+    );
   }
 
   remove(note: NotaCurso): void {
@@ -306,6 +439,7 @@ export class NotasComponent {
         this.students.set(students);
         if (students.length > 0) {
           this.selectedAlumnoId.set(students[0].idAlumno);
+          this.studentQuery.set(`${students[0].nombre} ${students[0].apellido}`);
           this.loadNotes(students[0].idAlumno);
         } else {
           this.loading.set(false);

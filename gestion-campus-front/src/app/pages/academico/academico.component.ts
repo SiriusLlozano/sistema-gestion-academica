@@ -42,6 +42,8 @@ export class AcademicoComponent {
   readonly asignaciones = signal<AsignacionCurso[]>([]);
   readonly alumnos = signal<Alumno[]>([]);
   readonly docentes = signal<Docente[]>([]);
+  readonly alumnoQuery = signal('');
+  readonly alumnoOptionsOpen = signal(false);
   readonly searchTerm = signal('');
   readonly loading = signal(false);
   readonly saving = signal(false);
@@ -66,6 +68,20 @@ export class AcademicoComponent {
     return this.matriculas().filter((item) =>
       `${item.alumnoNombre} ${item.nombreSeccion}`.toLocaleLowerCase().includes(query)
     );
+  });
+  readonly filteredAlumnos = computed(() => {
+    const query = this.alumnoQuery().trim().toLocaleLowerCase();
+    if (!query) {
+      return [];
+    }
+
+    return this.alumnos()
+      .filter((alumno) =>
+        `${alumno.nombre} ${alumno.apellido} ${alumno.idAlumno} ${alumno.idUsuario}`
+          .toLocaleLowerCase()
+          .includes(query)
+      )
+      .slice(0, 8);
   });
   readonly filteredAsignaciones = computed(() => {
     const query = this.searchTerm().trim().toLocaleLowerCase();
@@ -174,6 +190,9 @@ export class AcademicoComponent {
 
   editMatricula(item: Matricula): void {
     this.editingId.set(item.idMatricula);
+    const alumno = this.alumnos().find((person) => person.idAlumno === item.idAlumno);
+    this.alumnoQuery.set(alumno ? `${alumno.nombre} ${alumno.apellido}` : '');
+    this.alumnoOptionsOpen.set(false);
     this.matriculaForm.reset({
       idAlumno: item.idAlumno,
       idSeccion: item.idSeccion,
@@ -250,6 +269,27 @@ export class AcademicoComponent {
     });
   }
 
+  onAlumnoSearchInput(event: Event): void {
+    this.alumnoQuery.set((event.target as HTMLInputElement).value);
+    this.alumnoOptionsOpen.set(true);
+    this.matriculaForm.controls.idAlumno.setValue(0);
+  }
+
+  selectAlumno(alumno: Alumno): void {
+    this.matriculaForm.controls.idAlumno.setValue(alumno.idAlumno);
+    this.matriculaForm.controls.idAlumno.markAsTouched();
+    this.alumnoQuery.set(`${alumno.nombre} ${alumno.apellido}`);
+    this.alumnoOptionsOpen.set(false);
+  }
+
+  closeAlumnoOptions(event: FocusEvent): void {
+    const container = event.currentTarget as HTMLElement;
+    const nextTarget = event.relatedTarget;
+    if (!(nextTarget instanceof Node) || !container.contains(nextTarget)) {
+      this.alumnoOptionsOpen.set(false);
+    }
+  }
+
   saveAsignacion(): void {
     if (this.asignacionForm.invalid) {
       this.asignacionForm.markAllAsTouched();
@@ -291,6 +331,8 @@ export class AcademicoComponent {
 
   cancelEdit(): void {
     this.editingId.set(null);
+    this.alumnoQuery.set('');
+    this.alumnoOptionsOpen.set(false);
     this.seccionForm.reset({ nombreSeccion: '', periodoAcademico: '', capacidadMaxima: 1, estado: true });
     this.cursoForm.reset({ idSeccion: 0, nombre: '', descripcion: '', estado: true });
     this.matriculaForm.reset({ idAlumno: 0, idSeccion: 0, fechaMatricula: '', estado: true });

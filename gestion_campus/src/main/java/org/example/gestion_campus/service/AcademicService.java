@@ -119,7 +119,9 @@ public class AcademicService {
     public NotaResponse createNota(NotaRequest request, AppUserPrincipal principal) {
         ensureDocenteAsignado(principal, request.idCurso());
         findAlumno(request.idAlumno());
-        ensureNotaCapacity(request.idCurso(), request.idAlumno());
+        ensureNotaWeightDistribution(
+                request.idCurso(), request.idAlumno(), null, request.ponderacion()
+        );
         return toResponse(notaCursoRepository.save(NotaCurso.builder()
                 .curso(findCurso(request.idCurso()))
                 .alumno(findAlumno(request.idAlumno()))
@@ -143,10 +145,9 @@ public class AcademicService {
         ensureDocenteAsignado(principal, nota.getCurso().getIdCurso());
         ensureDocenteAsignado(principal, request.idCurso());
         findAlumno(request.idAlumno());
-        if (!nota.getCurso().getIdCurso().equals(request.idCurso())
-                || !nota.getAlumno().getIdAlumno().equals(request.idAlumno())) {
-            ensureNotaCapacity(request.idCurso(), request.idAlumno());
-        }
+        ensureNotaWeightDistribution(
+                request.idCurso(), request.idAlumno(), idNota, request.ponderacion()
+        );
         nota.setCurso(findCurso(request.idCurso()));
         nota.setAlumno(findAlumno(request.idAlumno()));
         nota.setNombreEvaluacion(request.nombreEvaluacion());
@@ -191,15 +192,42 @@ public class AcademicService {
         );
     }
 
-    private void ensureNotaCapacity(Integer idCurso, Integer idAlumno) {
+    private void ensureNotaWeightDistribution(
+            Integer idCurso,
+            Integer idAlumno,
+            Integer notaActualId,
+            BigDecimal nuevaPonderacion
+    ) {
         cursoRepository.findByIdForUpdate(idCurso)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "No se encontró el curso " + idCurso
                 ));
-        if (notaCursoRepository.countByCurso_IdCursoAndAlumno_IdAlumno(idCurso, idAlumno)
-                >= MAX_NOTAS_POR_CURSO) {
+
+        List<NotaCurso> otherNotes = notaCursoRepository
+                .findByCursoAndAlumnoForUpdate(idCurso, idAlumno)
+                .stream()
+                .filter(note -> notaActualId == null || !notaActualId.equals(note.getIdNota()))
+                .toList();
+        long projectedCount = otherNotes.size() + 1L;
+        if (projectedCount > MAX_NOTAS_POR_CURSO) {
             throw new BusinessRuleException(
                     "Un alumno no puede tener más de 3 notas en un mismo curso"
+            );
+        }
+
+        BigDecimal projectedWeight = otherNotes.stream()
+                .map(NotaCurso::getPonderacion)
+                .reduce(BigDecimal.ZERO, BigDecimal::add)
+                .add(nuevaPonderacion);
+        if (projectedWeight.compareTo(BigDecimal.ONE) > 0) {
+            throw new BusinessRuleException(
+                    "La suma de las ponderaciones no puede superar el 100%"
+            );
+        }
+        if (projectedCount == MAX_NOTAS_POR_CURSO
+                && projectedWeight.compareTo(BigDecimal.ONE) != 0) {
+            throw new BusinessRuleException(
+                    "Al completar las 3 evaluaciones, las ponderaciones deben sumar 100%"
             );
         }
     }

@@ -150,6 +150,49 @@ h1 {
   box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
 }
 
+.student-autocomplete {
+  position: relative;
+}
+
+.student-suggestions {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 3px);
+  right: 0;
+  left: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-surface);
+  box-shadow: var(--surface-shadow);
+}
+
+.student-suggestion {
+  display: block;
+  width: 100%;
+  padding: 9px;
+  border: 0;
+  background: transparent;
+  color: var(--text-main);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.student-suggestion:hover,
+.student-suggestion:focus {
+  outline: 0;
+  background: var(--bg-subtle);
+}
+
+.student-no-results {
+  margin: 0;
+  padding: 9px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
 .field-error {
   color: var(--danger-text);
   font-size: 9px;

@@ -2,6 +2,7 @@ package org.example.gestion_campus.dto;
 
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -181,7 +182,8 @@ public final class ApiDtos {
             @NotNull Integer idAlumno,
             @NotBlank @Size(max = 100) String nombreEvaluacion,
             @NotNull @DecimalMin("0.00") @DecimalMax("999.99") BigDecimal calificacion,
-            @NotNull @DecimalMin("0.00") @DecimalMax("999.99") BigDecimal ponderacion
+            @NotNull @DecimalMin("0.00") @DecimalMax("1.00")
+            @Digits(integer = 1, fraction = 2) BigDecimal ponderacion
     ) {
     }
 
